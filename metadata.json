@@ -1,0 +1,8 @@
+{
+  "name": "WashBay",
+  "description": "Mobile-first carwash operations manager for bookings, schedules, staff shares in ZAR, customer wash history, and inventory alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

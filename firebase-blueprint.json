@@ -1,0 +1,373 @@
+{
+  "entities": {
+    "UserLink": {
+      "title": "UserLink",
+      "description": "Maps an authenticated Google user to their carwash shop workspace and role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "shopId": { "type": "string" },
+        "role": { "type": "string", "enum": ["MANAGER", "STAFF", "CUSTOMER"] },
+        "staffId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["uid", "email", "displayName", "shopId", "role", "staffId", "createdAt", "updatedAt"]
+    },
+    "ShopCodeLookup": {
+      "title": "ShopCodeLookup",
+      "description": "Join code index mapping a 6-character shop code to a shop ID and owner.",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "shopName": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["shopId", "shopName", "ownerUid", "createdAt"]
+    },
+    "StaffInvite": {
+      "title": "StaffInvite",
+      "description": "Email-keyed staff invitation created by a shop manager.",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "shopName": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "staffId": { "type": "string" },
+        "staffName": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["shopId", "shopName", "ownerUid", "staffId", "staffName", "email", "createdAt", "updatedAt"]
+    },
+    "Shop": {
+      "title": "Shop",
+      "description": "Carwash business tenant workspace.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "joinCode": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "managerPin": { "type": "string" },
+        "staffPin": { "type": "string" },
+        "currencyCode": { "type": "string", "enum": ["ZAR"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["name", "joinCode", "ownerUid", "managerPin", "currencyCode", "createdAt", "updatedAt"]
+    },
+    "PublicShopListing": {
+      "title": "PublicShopListing",
+      "description": "PII-free public carwash storefront listing shown on the customer map.",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "shopName": { "type": "string" },
+        "joinCode": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "startingPriceZar": { "type": "number" },
+        "openHoursLabel": { "type": "string" },
+        "baysCount": { "type": "integer" },
+        "categories": { "type": "array" },
+        "listed": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "shopId", "shopName", "joinCode", "ownerUid", "address", "city",
+        "latitude", "longitude", "startingPriceZar", "openHoursLabel",
+        "baysCount", "categories", "listed", "updatedAt"
+      ]
+    },
+    "ShopMember": {
+      "title": "ShopMember",
+      "description": "Authorized member record inside a shop.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "shopId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["MANAGER", "STAFF", "CUSTOMER"] },
+        "staffId": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["uid", "shopId", "ownerUid", "email", "displayName", "role", "staffId", "active", "createdAt", "updatedAt"]
+    },
+    "StaffProfile": {
+      "title": "StaffProfile",
+      "description": "Staff member profile, commission config, and optional linked identity.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "roleTitle": { "type": "string" },
+        "active": { "type": "boolean" },
+        "linkedEmail": { "type": "string" },
+        "linkedUid": { "type": "string" },
+        "commissionType": { "type": "string", "enum": ["PERCENTAGE", "FIXED"] },
+        "commissionValue": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["ownerUid", "name", "phone", "roleTitle", "active", "linkedEmail", "linkedUid", "commissionType", "commissionValue", "createdAt", "updatedAt"]
+    },
+    "WashService": {
+      "title": "WashService",
+      "description": "Carwash service offering with ZAR price, estimated duration, and linked inventory usage.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "priceZar": { "type": "number" },
+        "durationMinutes": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "supplyUsage": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["ownerUid", "name", "priceZar", "durationMinutes", "active", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Carwash customer contact record with saved vehicles and loyalty wash counter.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "notes": { "type": "string" },
+        "vehicles": { "type": "array" },
+        "loyaltyCount": { "type": "integer" },
+        "loyaltyTarget": { "type": "integer" },
+        "totalWashes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["ownerUid", "name", "phone", "notes", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Scheduled or customer-requested carwash job with pre-wash inspection zones/signature, staff assignment, payment, and staff share.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "bookingSource": { "type": "string", "enum": ["SHOP", "ONLINE", "KIOSK"] },
+        "customerUid": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "carDetails": { "type": "string" },
+        "carPlate": { "type": "string" },
+        "serviceId": { "type": "string" },
+        "serviceName": { "type": "string" },
+        "servicePriceZar": { "type": "number" },
+        "addOnNames": { "type": "array" },
+        "addOnTotalZar": { "type": "number" },
+        "scheduledDate": { "type": "string" },
+        "startTimeMinutes": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING_APPROVAL", "BOOKED", "IN_PROGRESS", "COMPLETED", "CANCELLED", "NO_SHOW"] },
+        "assignedStaffId": { "type": "string" },
+        "assignedStaffName": { "type": "string" },
+        "assignedStaffUid": { "type": "string" },
+        "assignedStaffEmail": { "type": "string" },
+        "paymentStatus": { "type": "string", "enum": ["UNPAID", "PAID"] },
+        "paymentMethod": { "type": "string", "enum": ["NONE", "CASH", "CARD", "TRANSFER", "OTHER"] },
+        "staffShareZar": { "type": "number" },
+        "staffSharePaid": { "type": "boolean" },
+        "staffSharePaidAt": { "type": "string", "format": "date-time" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" },
+        "inspectionDone": { "type": "boolean" },
+        "inspectionFlags": { "type": "array" },
+        "inspectionZones": { "type": "array" },
+        "inspectionNotes": { "type": "string" },
+        "inspectionSignature": { "type": "string" },
+        "inspectionSignedBy": { "type": "string" },
+        "inspectionAt": { "type": "string", "format": "date-time" },
+        "inspectedBy": { "type": "string" },
+        "inventoryDeducted": { "type": "boolean" },
+        "loyaltyRedeemed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "ownerUid", "customerId", "customerName", "customerPhone", "carDetails", "carPlate",
+        "serviceId", "serviceName", "servicePriceZar", "scheduledDate", "startTimeMinutes",
+        "durationMinutes", "status", "assignedStaffId", "assignedStaffName", "assignedStaffUid",
+        "assignedStaffEmail", "paymentStatus", "paymentMethod", "staffShareZar", "staffSharePaid",
+        "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "SlotLock": {
+      "title": "SlotLock",
+      "description": "PII-free bay time-slot occupancy record visible to customers for live open slot calculation.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "date": { "type": "string" },
+        "startTimeMinutes": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["ownerUid", "date", "startTimeMinutes", "durationMinutes", "active", "updatedAt"]
+    },
+    "ScheduleConfig": {
+      "title": "ScheduleConfig",
+      "description": "Shop working hours, open weekdays, and booking slot interval.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "openDays": { "type": "array" },
+        "openTimeMinutes": { "type": "integer" },
+        "closeTimeMinutes": { "type": "integer" },
+        "slotIntervalMinutes": { "type": "integer" },
+        "maxConcurrentBays": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["ownerUid", "openDays", "openTimeMinutes", "closeTimeMinutes", "slotIntervalMinutes", "maxConcurrentBays", "updatedAt"]
+    },
+    "BlockedSlot": {
+      "title": "BlockedSlot",
+      "description": "Closed or full time block on the wash schedule.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "date": { "type": "string" },
+        "startTimeMinutes": { "type": "integer" },
+        "endTimeMinutes": { "type": "integer" },
+        "allDay": { "type": "boolean" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["ownerUid", "date", "startTimeMinutes", "endTimeMinutes", "allDay", "reason", "createdAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Consumable supply item with stock quantity and low-stock minimum.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "name": { "type": "string" },
+        "unit": { "type": "string" },
+        "currentQuantity": { "type": "number" },
+        "minStockLevel": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["ownerUid", "name", "unit", "currentQuantity", "minStockLevel", "createdAt", "updatedAt"]
+    },
+    "InventoryLog": {
+      "title": "InventoryLog",
+      "description": "Immutable stock change history record.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "itemId": { "type": "string" },
+        "itemName": { "type": "string" },
+        "changeType": { "type": "string", "enum": ["DELIVERY", "DEDUCTION", "ADJUSTMENT"] },
+        "deltaQuantity": { "type": "number" },
+        "resultingQuantity": { "type": "number" },
+        "note": { "type": "string" },
+        "actorName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["ownerUid", "itemId", "itemName", "changeType", "deltaQuantity", "resultingQuantity", "note", "actorName", "createdAt"]
+    },
+    "ShopExpense": {
+      "title": "ShopExpense",
+      "description": "Daily operating expense entry in ZAR for profit & loss tracking.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "category": { "type": "string", "enum": ["SUPPLIES", "UTILITIES", "RENT", "EQUIPMENT", "OTHER"] },
+        "description": { "type": "string" },
+        "amountZar": { "type": "number" },
+        "expenseDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["ownerUid", "category", "description", "amountZar", "expenseDate", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserLink" },
+      "description": "User workspace link and role"
+    },
+    "/shop_codes/{joinCode}": {
+      "schema": { "$ref": "#/entities/ShopCodeLookup" },
+      "description": "Shop join code lookup index"
+    },
+    "/public_shops/{shopId}": {
+      "schema": { "$ref": "#/entities/PublicShopListing" },
+      "description": "Public carwash map directory listings"
+    },
+    "/staff_invites/{emailKey}": {
+      "schema": { "$ref": "#/entities/StaffInvite" },
+      "description": "Email-based staff invitation records"
+    },
+    "/shops/{shopId}": {
+      "schema": { "$ref": "#/entities/Shop" },
+      "description": "Carwash shop tenant documents"
+    },
+    "/shops/{shopId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/ShopMember" },
+      "description": "Shop member RBAC records"
+    },
+    "/shops/{shopId}/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffProfile" },
+      "description": "Staff profiles and commission rules"
+    },
+    "/shops/{shopId}/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/WashService" },
+      "description": "Wash service catalog and supply usage recipes"
+    },
+    "/shops/{shopId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer directory, saved vehicles, and loyalty counters"
+    },
+    "/shops/{shopId}/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Carwash bookings, online requests, pre-wash inspections, and staff shares"
+    },
+    "/shops/{shopId}/slotLocks/{lockId}": {
+      "schema": { "$ref": "#/entities/SlotLock" },
+      "description": "PII-free bay time-slot occupancy locks"
+    },
+    "/shops/{shopId}/scheduleConfig/{configId}": {
+      "schema": { "$ref": "#/entities/ScheduleConfig" },
+      "description": "Shop working hours and slot interval config"
+    },
+    "/shops/{shopId}/blockedSlots/{blockId}": {
+      "schema": { "$ref": "#/entities/BlockedSlot" },
+      "description": "Blocked schedule dates and time windows"
+    },
+    "/shops/{shopId}/inventory/{itemId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "Shop inventory items"
+    },
+    "/shops/{shopId}/inventoryLogs/{logId}": {
+      "schema": { "$ref": "#/entities/InventoryLog" },
+      "description": "Immutable inventory change history"
+    },
+    "/shops/{shopId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/ShopExpense" },
+      "description": "Shop operating expenses in ZAR"
+    }
+  }
+}
